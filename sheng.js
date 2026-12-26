@@ -1,3 +1,16 @@
+/* 두 홈페이지 공용: 공사 전후 비교. 손으로 밀거나, 가만히 두면 천천히 오간다 */
+(function(){
+"use strict";
+var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".ba .cmp").forEach(function(c){
+ var r=document.createElement("input");r.type="range";r.min=0;r.max=100;r.value=50;r.setAttribute("aria-label","공사 전후 비교. 왼쪽으로 밀수록 공사 후 모습이 넓게 보입니다");c.appendChild(r);
+ var k=document.createElement("i");c.appendChild(k);c.classList.add("on");
+ function hold(){if(c.classList.contains("auto")){var x=parseFloat(getComputedStyle(c).getPropertyValue("--x"))||50;c.classList.remove("auto");r.value=x;}}
+ r.addEventListener("pointerdown",hold);r.addEventListener("focus",function(){if(r.matches(":focus-visible"))hold();});
+ r.addEventListener("input",function(){hold();c.style.setProperty("--x",r.value+"%");});
+ if(!calm){c.classList.add("auto");new IntersectionObserver(function(e){c.classList.toggle("off",!e[0].isIntersecting);},{threshold:.15}).observe(c);}
+});
+})();
 /* 에스에이치이엔지 첫 화면: 바닥 속 배관을 비춰 보는 장면(#scan), 새는 자리를 찾는 장면(#leak), 언 관이 녹는 장면(#melt). 외부 라이브러리 없음 */
 (function(){
 "use strict";
