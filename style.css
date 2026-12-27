@@ -90,7 +90,7 @@ h1,h2,.logo{letter-spacing:-.035em}
 .scan{position:relative;background:var(--deep);color:#fff;min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;isolation:isolate}
 .scan canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.2s}.scan.live canvas{opacity:1}
 .scan .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 60px;flex-wrap:wrap;padding-top:clamp(44px,7vh,92px)}
-.scan h1{font-size:clamp(35px,5.5vw,84px);line-height:1.16;letter-spacing:-.05em;text-wrap:initial}.scan h1 span{display:block}
+.scan h1{font-size:clamp(min(35px,8.9vw),5.5vw,84px);line-height:1.16;letter-spacing:-.05em;text-wrap:initial}.scan h1 span{display:block}
 .scan .side2{max-width:19em}.scan .side2 p{color:#c6d2e0;margin:0 0 14px}.scan .num{color:#fff;font-size:clamp(24px,2.1vw,30px)}
 .scan .word{font-weight:500;font-size:14.7vw;line-height:1.08;letter-spacing:-.075em;white-space:nowrap;padding:0 0 clamp(18px,4vh,46px) 2.4vw;width:max-content;user-select:none;color:transparent;background:linear-gradient(100deg,#5c7694 0 30%,#d9731a 43%,#ffe6b8 50%,#d9731a 57%,#5c7694 70% 100%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;animation:glow 8s linear infinite}
 .scan.live .word{background:none;animation:none}@keyframes glow{from{background-position:150% 0}to{background-position:-150% 0}}
